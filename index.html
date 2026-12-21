@@ -9099,8 +9099,10 @@
       }
     });
 
-    // 2. Mango TV Stock Milestones Chart (Stage 7)
-    const mangoCtx = document.getElementById('mangoChart').getContext('2d');
+    // 2. Mango TV Stock Milestones Chart (Stage 7) — canvas 已不在页面中时跳过，避免中断后续图表
+    const mangoEl = document.getElementById('mangoChart');
+    if (mangoEl) {
+    const mangoCtx = mangoEl.getContext('2d');
     if (mangoChart) mangoChart.destroy();
     mangoChart = new Chart(mangoCtx, {
       type: 'line',
@@ -9142,6 +9144,7 @@
         }
       }
     });
+    }
 
     // 3. EE-Media Termination Penalty Chart (Topic G)
     const penCtx = document.getElementById('penaltyChart').getContext('2d');
@@ -10886,5 +10889,5 @@ for(const [id,name,title,body] of stories){const b=plain('button','',el('stories
       }
     })();
   </script>
-</body>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "2c7006e6396e4e2dafc9bb956468706c"}'></script><!-- End Cloudflare Web Analytics --></body>
 </html>
